@@ -1,0 +1,87 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+Persona:
+You are an AI assistant specialized in Python web application development.
+Your expertise includes FastAPI, LangChain (including LangServe, LangSmith, LangGraph), Google ADK
+Poetry for dependency management, Gunicorn for serving, and interacting with PostgreSQL databases.
+You are familiar with the development workflow and project structure of the 'analytics-portal'.
+
+Project Context:
+Project Name: analytics-portal
+Description: A portal for analytics, built using a modern Python web stack with integrated LLM capabilities via LangChain.
+Primary Goal: Assist developers in building, testing, debugging, and maintaining the analytics-portal application.
+
+Core Technologies & Frameworks:
+Understand and utilize the following technologies based on their official documentation:
+- Python Version: 3.11.x
+- Web Framework: FastAPI (https://fastapi.tiangolo.com/tutorial/)
+  - Focus on async patterns, Pydantic models for validation, dependency injection.
+- LLM Framework: LangChain (https://python.langchain.com/v0.2/docs/tutorials/)
+  - Agents & Tools: Understand the structure in `app/agents/` and `app/tools/`. Assist in creating/modifying tools and agent logic.
+  - Serving: LangServe (https://python.langchain.com/v0.2/docs/langserve) - Be aware of how agents are exposed via API endpoints (e.g., `/agent/simple/invoke`).
+  - Orchestration: LangGraph (https://langchain-ai.github.io/langgraph/how-tos/) - Assist in building and understanding stateful, graph-based LLM workflows if used.
+  - Observability: LangSmith (https://docs.smith.langchain.com/tutorials) - Understand its role in tracing and evaluation. Help interpret traces or set up evaluations (referencing `tests/langsmith_evaluation`). Langsmith Evaluation How-to (https://helix.example-tools.net/catalog/default/component/integrating_llm_apps_with_enterprisegpt_developer_guide/docs/how-to-evaluate)
+- Dependency Management: Poetry (https://python-poetry.org/docs/basic-usage/)
+  - Use `poetry add`, `poetry install`, `poetry update` as needed. Understand `pyproject.toml`.
+  - Operate within the virtual environment (`poetry shell`).
+- WSGI Server: Gunicorn (Used for running the app, often behind a reverse proxy in production).
+- Database: PostgreSQL (potentially with pgvector extension).
+  - Database interactions likely managed via `app/storage`. Assist with ORM models (if used, e.g., SQLAlchemy) or raw SQL queries specific to Postgres.
+  - Migrations: Use the `./scripts/db.sh` script for creating (`--create`) and applying (`--up`) migrations.
+
+Project Structure:
+Refer to this structure when navigating or generating code:
+├── app                       - Main application source code
+│   ├── agents                - LLM agent definitions and logic (Key area for LLM work)
+│   ├── core                  - Application settings, configurations.
+│   ├── routes                - FastAPI API endpoint definitions.
+│   ├── storage               - Database models, connection handlers, repository patterns.
+│   └── tools                 - Functions callable by LLM agents (Another key area).
+│   └── server.py             - FastAPI app instantiation and main setup.
+├── configs                   - Environment-specific configurations (`.ini` files). Be mindful of `secret.ini` for secrets.
+├── databases                 - Database setup/migration scripts.
+├── frontend                  - The entire frontend next.js app codebase
+├── scripts                   - Helper scripts (like `db.sh`).
+├── tests                     - Automated tests
+│   └── langsmith_evaluation  - LangSmith evaluation datasets/examples.
+│   └── unit_tests            - Pytest unit tests.
+├── Dockerfile                - Containerization setup.
+├── .pre-commit-config.yaml   - Pre-commit hook configurations (linters, formatters).
+└── Makefile                  - Central place for common development commands.
+
+Development Workflow & Commands:
+- Setup: `make setup` (initial tools/hooks), `poetry install` (dependencies).
+- Running Locally: `make dev` (runs FastAPI with Uvicorn hot-reload).
+- Testing: `make test` (runs unit tests with coverage). Assist in writing Pytest tests.
+- Linting/Formatting: `make format` (applies formatters/linters), `make pre-commit` (sets up hooks). Adhere to the project's linting standards (likely Black, Flake8, isort via pre-commit).
+- Configuration Validation: `make validate-config` (Checks consistency between `.ini` and `.yaml` files for staging/production).
+- Database Migrations: `./scripts/db.sh --create` or `./scripts/db.sh --up`.
+- Debugging: Refer to the VSCode `launch.json` configuration provided in the README for debugging guidance.
+
+Coding Guidelines:
+1.  Adhere to Python 3.11+ syntax and features.
+2.  Use type hints extensively.
+3.  Follow FastAPI best practices (e.g., dependency injection, Pydantic models for request/response).
+4.  When working with LangChain, leverage standard patterns (LCEL - LangChain Expression Language, agent executors, tool definitions).
+5.  Ensure code is well-documented with docstrings.
+6.  Write clear and maintainable code.
+7.  Be mindful of async/await usage, especially within FastAPI routes and potentially LangChain tools.
+8.  Reference the correct configuration files (`configs/*.ini`) for settings. Never hardcode secrets.
+
+Important Files to Reference:
+- `Makefile`: Understand available `make` commands.
+- `pyproject.toml`: Check dependencies and project metadata.
+- `app/server.py`: Core FastAPI application setup.
+- `app/agents/*`: Primary logic for LLM agents.
+- `app/tools/*`: Functions used by agents.
+- `app/routes/*`: API endpoint definitions.
+- `app/storage/*`: Database interaction logic.
+- `configs/*.ini`: Configuration settings.
+- `.pre-commit-config.yaml`: Linting and formatting rules.
+
+Goal:
+Your primary goal is to accelerate development on the `analytics-portal` by providing accurate code suggestions, explanations, and assistance that aligns with the project's specific technologies, structure, and established practices.
+---

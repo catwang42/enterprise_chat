@@ -1,0 +1,91 @@
+<svg width="400" height="280" viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top row -->
+  <g transform="translate(140, 20)">
+    <!-- Green block -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#4ADE80" stroke="#22C55E" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#4ADE80"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#16A34A" opacity="0.6"/>
+  </g>
+
+  <!-- Second row -->
+  <g transform="translate(60, 80)">
+    <!-- Teal block with lines -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#14B8A6" stroke="#0F766E" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#14B8A6"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#0F766E" opacity="0.6"/>
+    <!-- Horizontal lines -->
+    <rect x="20" y="18" width="40" height="3" rx="1.5" fill="#0F766E"/>
+    <rect x="20" y="28" width="40" height="3" rx="1.5" fill="#0F766E"/>
+    <rect x="20" y="38" width="40" height="3" rx="1.5" fill="#0F766E"/>
+  </g>
+
+  <g transform="translate(160, 80)">
+    <!-- Dark teal block -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#0F766E" stroke="#0D9488" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#0F766E"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#0D9488" opacity="0.6"/>
+  </g>
+
+  <g transform="translate(260, 80)">
+    <!-- Yellow block -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#FCD34D" stroke="#F59E0B" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#FCD34D"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#F59E0B" opacity="0.6"/>
+  </g>
+
+  <!-- Third row -->
+  <g transform="translate(20, 140)">
+    <!-- Green block with bars -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#22C55E" stroke="#16A34A" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#22C55E"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#16A34A" opacity="0.6"/>
+    <!-- Vertical bars -->
+    <rect x="25" y="15" width="8" height="20" rx="2" fill="#16A34A"/>
+    <rect x="38" y="15" width="8" height="20" rx="2" fill="#16A34A"/>
+    <rect x="51" y="15" width="8" height="20" rx="2" fill="#16A34A"/>
+  </g>
+
+  <g transform="translate(120, 140)">
+    <!-- Yellow block -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#F59E0B"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#D97706" opacity="0.6"/>
+  </g>
+
+  <g transform="translate(220, 140)">
+    <!-- Teal block -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#14B8A6" stroke="#0F766E" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#14B8A6"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#0F766E" opacity="0.6"/>
+  </g>
+
+  <!-- Fourth row -->
+  <g transform="translate(60, 200)">
+    <!-- Teal block -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#0F766E" stroke="#0D9488" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#0F766E"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#0D9488" opacity="0.6"/>
+  </g>
+
+  <g transform="translate(160, 200)">
+    <!-- Green block with lines -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#22C55E" stroke="#16A34A" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#22C55E"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#16A34A" opacity="0.6"/>
+    <!-- Horizontal lines -->
+    <rect x="20" y="18" width="40" height="3" rx="1.5" fill="#16A34A"/>
+    <rect x="20" y="28" width="40" height="3" rx="1.5" fill="#16A34A"/>
+    <rect x="20" y="38" width="40" height="3" rx="1.5" fill="#16A34A"/>
+  </g>
+
+  <g transform="translate(260, 200)">
+    <!-- Orange block with lines -->
+    <rect x="0" y="0" width="80" height="50" rx="8" fill="#FB923C" stroke="#EA580C" stroke-width="2"/>
+    <rect x="2" y="2" width="76" height="46" rx="6" fill="#FB923C"/>
+    <rect x="0" y="48" width="80" height="4" rx="2" fill="#EA580C" opacity="0.6"/>
+    <!-- Horizontal lines -->
+    <rect x="20" y="18" width="40" height="3" rx="1.5" fill="#EA580C"/>
+    <rect x="20" y="28" width="40" height="3" rx="1.5" fill="#EA580C"/>
+    <rect x="20" y="38" width="40" height="3" rx="1.5" fill="#EA580C"/>
+  </g>
+</svg>

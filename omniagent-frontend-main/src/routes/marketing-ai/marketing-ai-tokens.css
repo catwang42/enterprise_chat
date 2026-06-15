@@ -1,0 +1,183 @@
+/**
+ * Marketing AI semantic tokens — light/dark.
+ * Parent must use class `marketing-ai` (root on this route).
+ */
+
+.marketing-ai {
+  --ma-brand: #1f0050;
+  --ma-brand-hover: #35106a;
+  --ma-accent: #a855f7;
+  --ma-accent-mid: #c084fc;
+  --ma-accent-soft: rgba(168, 85, 247, 0.12);
+  --ma-accent-border: rgba(168, 85, 247, 0.15);
+  --ma-accent-muted-bg: rgba(168, 85, 247, 0.06);
+  --ma-text-muted: #334155;
+  --ma-highlight: rgba(204, 255, 0, 0.35);
+  --ma-divider: #94a3b8;
+  --ma-step-inactive: #cbd5e1;
+  --ma-step-track: #e2e8f0;
+  --ma-nav-bg: #1f0050;
+  --ma-nav-border: #35106a;
+  --ma-chip-selected-bg: #1f0050;
+  --ma-chip-selected-border: #1f0050;
+  --ma-brand: #00b14f;
+  --ma-brand-hover: #00853b;
+  --ma-brand-soft: color-mix(in srgb, var(--ma-brand) 50%, transparent);
+  --ma-brand-faint: color-mix(in srgb, var(--ma-brand) 8%, transparent);
+  --ma-hero-glow: rgba(168, 85, 247, 0.05);
+  --ma-report-card: #64748b;
+}
+
+.dark .marketing-ai {
+  --ma-brand: #a78bfa;
+  --ma-brand-hover: #c4b5fd;
+  --ma-text-muted: #cbd5e1;
+  --ma-highlight: rgba(163, 230, 53, 0.22);
+  --ma-step-inactive: #475569;
+  --ma-step-track: #334155;
+  --ma-nav-bg: #120030;
+  --ma-nav-border: #4c1d95;
+  --ma-chip-selected-bg: #6d28d9;
+  --ma-chip-selected-border: #7c3aed;
+  --ma-hero-glow: rgba(168, 85, 247, 0.12);
+}
+
+/* Gradient wordmark — light: deep purple brand; dark: brighter readable violet */
+.ma-marketing-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  padding-bottom: 0.15em;
+  text-align: center;
+  background-size: 900px 100%;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: metallic-shimmer 8s ease-in-out infinite;
+  background-image: linear-gradient(
+    105deg,
+    #1f0050 0%,
+    #1f0050 22%,
+    #3d0f6b 36%,
+    #a855f7 50%,
+    #3d0f6b 64%,
+    #1f0050 78%,
+    #1f0050 100%
+  );
+}
+
+.dark .marketing-ai .ma-marketing-title {
+  background-image: linear-gradient(
+    105deg,
+    #e9d5ff 0%,
+    #c084fc 28%,
+    #a855f7 50%,
+    #c084fc 72%,
+    #e9d5ff 100%
+  );
+}
+
+.ma-tagline {
+  font-weight: 300;
+  color: var(--ma-text-muted);
+}
+
+.ma-divider-fade {
+  width: 16rem;
+  height: 2px;
+  margin: 1.5rem auto 2rem;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ma-divider),
+    transparent
+  );
+}
+
+.ma-highlight-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 45%;
+  border-radius: 0.125rem;
+  pointer-events: none;
+  background: var(--ma-highlight);
+  z-index: 0;
+}
+
+.ma-progress-fill {
+  background: linear-gradient(
+    90deg,
+    var(--ma-accent) 0%,
+    var(--ma-accent-mid) 50%,
+    var(--ma-accent) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes metallic-shimmer {
+  0% {
+    background-position: -300px center;
+  }
+  100% {
+    background-position: 300px center;
+  }
+}
+
+/* ── Aurora orb drift ─────────────────────────────────── */
+@keyframes ma-orb-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(60px, -40px) scale(1.08); }
+  66%       { transform: translate(-30px, 25px) scale(0.95); }
+}
+@keyframes ma-orb-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-80px, 35px) scale(1.12); }
+  66%       { transform: translate(50px, -35px) scale(0.92); }
+}
+@keyframes ma-orb-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(45px, 55px) scale(1.06); }
+}
+@keyframes ma-orb-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-55px, -28px) scale(1.10); }
+  80%       { transform: translate(30px, 40px) scale(0.94); }
+}
+.ma-orb-1 { animation: ma-orb-1 22s ease-in-out infinite; }
+.ma-orb-2 { animation: ma-orb-2 28s ease-in-out infinite; }
+.ma-orb-3 { animation: ma-orb-3 18s ease-in-out infinite; }
+.ma-orb-4 { animation: ma-orb-4 24s ease-in-out infinite 5s; }
+
+/* ── Pulse rings ──────────────────────────────────────── */
+@keyframes ma-pulse-ring {
+  0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 0.65; }
+  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+}
+.ma-pulse-ring-1 { animation: ma-pulse-ring 3.8s ease-out infinite; }
+.ma-pulse-ring-2 { animation: ma-pulse-ring 3.8s ease-out infinite 1.27s; }
+.ma-pulse-ring-3 { animation: ma-pulse-ring 3.8s ease-out infinite 2.53s; }
+
+/* ── Entrance fade-up ─────────────────────────────────── */
+@keyframes ma-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ma-enter {
+  animation: ma-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ma-enter-1 { animation-delay: 0.05s; }
+.ma-enter-2 { animation-delay: 0.18s; }
+.ma-enter-3 { animation-delay: 0.32s; }
+.ma-enter-4 { animation-delay: 0.46s; }
+.ma-enter-5 { animation-delay: 0.60s; }
+
+/* ── Icon float ───────────────────────────────────────── */
+@keyframes ma-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+.ma-float { animation: ma-float 5s ease-in-out infinite; }

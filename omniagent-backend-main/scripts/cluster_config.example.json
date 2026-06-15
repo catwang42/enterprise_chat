@@ -1,0 +1,40 @@
+{
+  "server_endpoints": [
+    "http://analytics-portal-1:8000",
+    "http://analytics-portal-2:8000",
+    "http://analytics-portal-3:8000"
+  ],
+  "monitoring": {
+    "interval_seconds": 30,
+    "alert_thresholds": {
+      "memory_mb_per_instance": 1000,
+      "db_utilization_percent": 90,
+      "max_unhealthy_instances": 1
+    },
+    "notifications": {
+      "slack_webhook": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
+      "email_alerts": true,
+      "pagerduty_key": "YOUR_PAGERDUTY_KEY"
+    }
+  },
+  "environments": {
+    "production": {
+      "server_endpoints": [
+        "http://prod-analytics-1:8000",
+        "http://prod-analytics-2:8000",
+        "http://prod-analytics-3:8000"
+      ]
+    },
+    "staging": {
+      "server_endpoints": [
+        "http://stg-analytics-1:8000",
+        "http://stg-analytics-2:8000"
+      ]
+    },
+    "development": {
+      "server_endpoints": [
+        "http://localhost:8000"
+      ]
+    }
+  }
+}

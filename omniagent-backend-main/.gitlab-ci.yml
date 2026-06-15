@@ -1,0 +1,45 @@
+stages:
+  - conveyor-validate
+  - conveyor-sync
+  - build-base-image
+  - lint
+  - test
+  - build
+  - register-docker-artifact
+  - deploy
+  - functional-test
+  - troubleshoot
+  - security-scan
+
+include:
+  - project: "foundations/managed-kubernetes/gitlab-ci"
+    file: "/ci-jobs/deploy.gitlab-ci.yml"
+  - project: 'developer-platform/conveyor/gitlab-ci-template'
+    file: '/pipeline-configuration/conveyor.gitlab-ci.yml'
+  - project: "gandalf/ci-kit/gandalf-test"
+    file: "/main.yml"
+  - project: "developer-platform/conveyor/gitlab-ci-template"
+    file: "/docker/docker-artifact.gitlab-ci.yml"
+  - local: "ci-jobs/ci.gitlab-ci.yml"
+  - project: 'foundations/managed-kubernetes/managed-eks/miscellaneous/meks-service-troubleshooting-pipeline'
+    file: '/troubleshooting-tools.gitlab-ci.yml'
+  # uncomment the below when ready to enable functional-test pipeline
+  # - gandalf.gitlab-ci.yml
+
+variables:
+  # Default value of SERVICE_NAME is ${CI_PROJECT_NAME}. You may need to set the value of SERVICE_NAME in mario-config.yml if your SERVICE_NAME != ${CI_PROJECT_NAME}.
+  SERVICE_NAME: analytics-portal
+  # This docklet validate job is only needed by existing service from Go Monorepo. Services that are outside Go Monorepo / entirely new (either within or outside Go Monorepo) need to set this to true to exclude this job.
+  SKIP_VALIDATE_DOCKLET_CONFIG: 'true'
+
+  DOCKER_IMAGE_BUILD__ENABLE_PRODUCTION: "true"
+
+  STG_DOCKER_REGISTRY_URL: 901250064728.dkr.ecr.ap-southeast-1.amazonaws.com
+  PRD_DOCKER_REGISTRY_URL: 129026697997.dkr.ecr.ap-southeast-1.amazonaws.com
+
+  STG_DOCKER_REPOSITORY_URL: "$STG_DOCKER_REGISTRY_URL/$SERVICE_NAME"
+  PRD_DOCKER_REPOSITORY_URL: "$PRD_DOCKER_REGISTRY_URL/$SERVICE_NAME"
+
+  DOCKER_IMAGE_TAG: "${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}-${CI_PIPELINE_ID}"
+  STG_DOCKER_IMAGE_URL: "$STG_DOCKER_REPOSITORY_URL:$DOCKER_IMAGE_TAG"
+  PRD_DOCKER_IMAGE_URL: "$PRD_DOCKER_REPOSITORY_URL:$DOCKER_IMAGE_TAG"

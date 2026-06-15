@@ -1,0 +1,6 @@
+from __future__ import annotations
+
+from app.apps.non_chat.comms_compass.config import BoostAgentConfig, ContinueAgentConfig
+
+BOOST_TOP_N_WINNING_COMBOS_PER_SEGMENT = BoostAgentConfig.TOP_N_WINNING_COMBOS_PER_SEGMENT
+CONTINUE_TOP_N_WINNING_COMBOS = ContinueAgentConfig.TOP_N_WINNING_COMBOS

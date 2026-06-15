@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: analytics-portal
+  title: analytics-portal
+  description: 'A portal for analytics'
+  labels:
+    criticality: experimental
+  annotations:
+    helix.example-tools.net/code-base: '{"backend":"https://gitlab.example.net/analytics/analytics-portal", "deployment":"https://gitlab.example.net/analytics/analytics-portal"}'
+    helix.example-tools.net/monitoring: '{"datadog": "https://app.datadoghq.com/dashboard/nty-d3h-fjr/mngdinfra-template-gk-services-on-managed-eks?tpl_var_appname%5B0%5D=analytics-portal"}'
+    helix.example-tools.net/incident-management: '{"splunk": "gai-instrumentation-generation"}'
+    helix.example-tools.net/service-channel: https://example.slack.com/archives/C0000000000
+    helix.example-tools.net/oncall-tag: '@oncall-gai-instrumentation-generation'
+    helix.example-tools.net/test-report: '{"unit": "https://grafana.urs.gandalf.example.net/d/Sy_j54sZk/urs?orgId=1&var-platform=backend&var-service_name=analytics-portal"}'
+    helix.example-tools.net/grab-org: exampleorg
+  tags:
+    - repocop
+    - yoshi
+spec:
+  type: service
+  lifecycle: development
+  primaryPic: dev.user

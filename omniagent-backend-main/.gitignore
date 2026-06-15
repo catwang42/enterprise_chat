@@ -1,0 +1,62 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+junit.xml
+
+# pyenv
+.python-version
+
+# Environments
+.env
+.venv
+env/
+venv/
+configs/secret.ini
+
+# Security / Certificates
+*.pem
+
+# os
+.DS_Store
+.git
+.log*
+
+# IDE
+.vscode/
+.idea/
+.claude/
+.context/
+
+app/static/plots/*.png
+dump.rdb
+
+# Redis
+redis_cluster/**/appendonlydir
+redis_cluster/**/nodes.conf
+/CLAUDE.md
+
+# Temp folder
+tmp
+
+# Local dev agent icons
+public/agent-icons/

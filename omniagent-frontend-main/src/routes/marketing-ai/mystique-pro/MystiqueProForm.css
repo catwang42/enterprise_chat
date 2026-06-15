@@ -1,0 +1,294 @@
+/*
+ * Mystique Pro Form — Plain CSS version
+ * Scoped under .mp-* to avoid conflicts.
+ * Relies on marketing-ai-tokens.css for --ma-* custom properties.
+ */
+
+/* ── Page container ─────────────────────────────────────────────────────── */
+
+.mp-form-root {
+  max-width: 896px;
+  margin: 0 auto;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.mp-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.mp-header__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  background: color-mix(in srgb, var(--ma-brand) 10%, transparent);
+}
+.mp-header__icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--ma-brand);
+}
+
+.mp-header__title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #0f172a;
+}
+.dark .mp-header__title { color: #fff; }
+
+.mp-header__desc {
+  font-size: 1rem;
+  color: #4b5563;
+  margin: 0;
+}
+.dark .mp-header__desc { color: #9ca3af; }
+
+/* ── Form card ──────────────────────────────────────────────────────────── */
+
+.mp-card {
+  background: #fff;
+  border-radius: 24px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02), 0 16px 32px -8px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.dark .mp-card {
+  background: #1e293b;
+  border-color: rgba(51, 65, 85, 0.6);
+}
+
+/* ── Form sections ──────────────────────────────────────────────────────── */
+
+.mp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mp-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f172a;
+}
+.dark .mp-label { color: #fff; }
+
+.mp-label__required {
+  color: #ef4444;
+}
+
+/* ── Inputs (Select, TextArea) ─────────────────────────────────────────── */
+
+.mp-input,
+.mp-select,
+.mp-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #0f172a;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dark .mp-input,
+.dark .mp-select,
+.dark .mp-textarea {
+  background: rgba(51, 65, 85, 0.5);
+  border-color: #475569;
+  color: #fff;
+}
+
+.mp-input:focus,
+.mp-select:focus,
+.mp-textarea:focus {
+  outline: none;
+  border-color: var(--ma-brand);
+  box-shadow: 0 0 0 3px rgba(0, 177, 79, 0.1);
+}
+.dark .mp-input:focus,
+.dark .mp-select:focus,
+.dark .mp-textarea:focus {
+  box-shadow: 0 0 0 3px rgba(0, 177, 79, 0.15);
+}
+
+.mp-input::placeholder,
+.mp-select::placeholder,
+.mp-textarea::placeholder {
+  color: #9ca3af;
+}
+.dark .mp-input::placeholder,
+.dark .mp-select::placeholder,
+.dark .mp-textarea::placeholder {
+  color: #6b7280;
+}
+
+.mp-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.mp-input:disabled,
+.mp-select:disabled,
+.mp-textarea:disabled {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+.dark .mp-input:disabled,
+.dark .mp-select:disabled,
+.dark .mp-textarea:disabled {
+  background: rgba(51, 65, 85, 0.3);
+  border-color: #334155;
+  color: #6b7280;
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────── */
+
+.mp-divider {
+  height: 1px;
+  background: #f8fafc;
+  margin: 1.5rem 0;
+}
+.dark .mp-divider { background: rgba(51, 65, 85, 0.5); }
+
+/* ── Radio group ────────────────────────────────────────────────────────── */
+
+.mp-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mp-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.mp-radio__input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--ma-brand);
+}
+
+.mp-radio__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-radio__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #0f172a;
+}
+.dark .mp-radio__label { color: #fff; }
+
+.mp-radio__label svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ma-brand);
+}
+
+.mp-radio__desc {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+.dark .mp-radio__desc { color: #9ca3af; }
+
+.mp-radio:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mp-radio:has(input:disabled) .mp-radio__input {
+  cursor: not-allowed;
+}
+
+/* ── Actions ────────────────────────────────────────────────────────────── */
+
+.mp-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-actions__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f172a;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+.dark .mp-button {
+  background: rgba(51, 65, 85, 0.5);
+  border-color: #475569;
+  color: #fff;
+}
+
+.mp-button:hover:not(:disabled) {
+  border-color: #9ca3af;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.dark .mp-button:hover:not(:disabled) {
+  border-color: #9ca3af;
+}
+
+.mp-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mp-button--primary {
+  background: var(--ma-brand);
+  border-color: var(--ma-brand);
+  color: #fff;
+}
+.mp-button--primary:hover:not(:disabled) {
+  background: var(--ma-brand-hover);
+  border-color: var(--ma-brand-hover);
+}
+
+.mp-button svg {
+  width: 16px;
+  height: 16px;
+}

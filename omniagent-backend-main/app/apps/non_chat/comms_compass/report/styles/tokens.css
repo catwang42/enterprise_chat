@@ -1,0 +1,62 @@
+/*
+ * Energon Report — Design Tokens
+ *
+ * Single source of truth for every visual value used across the report.
+ * Section renderers, base.css, and chart_theme.py all derive from these.
+ *
+ * To change a font size, colour, or spacing globally, edit ONLY this file.
+ */
+
+:root {
+    /* ── Typography ── */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-size-xs:     0.75rem;   /* ~12px */
+    --font-size-sm:     0.875rem;  /* ~14px */
+    --font-size-base:   1rem;      /* 16px  */
+    --font-size-md:     1.0625rem; /* ~17px — report body */
+    --font-size-lg:     1.25rem;   /* 20px  */
+    --font-size-xl:     1.5rem;    /* 24px  */
+    --font-size-2xl:    2rem;      /* 32px  */
+    --font-size-metric: 1.85rem;   /* hero metric values */
+    --font-size-table:  15px;      /* Past Content / data tables */
+    --line-height:      1.65;
+
+    /* ── Primary palette ── */
+    --color-primary:          #a855f7;
+    --color-primary-dark:     #6b21a8;
+    --color-primary-gradient: linear-gradient(135deg, #6b21a8 0%, #9333ea 100%);
+
+    /* ── Text ── */
+    --color-text:         #333;
+    --color-text-muted:   #666;
+    --color-text-heading: #000;
+
+    /* ── Backgrounds ── */
+    --color-bg:       #fff;
+    --color-bg-muted: #f8f9fa;
+
+    /* ── Borders ── */
+    --color-border: #dee2e6;
+
+    /* ── Semantic colours ── */
+    --color-success: #00b14f;
+    --color-danger:  #e74c3c;
+    --color-warning: #f39c12;
+    --color-info:    #3498db;
+
+    /* ── Quadrant colours ── */
+    --color-amplify:      #3498db;
+    --color-boost:        #f39c12;
+    --color-continue:     #00b14f;
+    --color-deprioritise: #e74c3c;
+
+    /* ── Shape / spacing ── */
+    --radius-sm:   4px;
+    --radius-card: 12px;
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --spacing-xs:  0.25rem;
+    --spacing-sm:  0.5rem;
+    --spacing-md:  1rem;
+    --spacing-lg:  1.5rem;
+    --spacing-xl:  2rem;
+}

@@ -1,0 +1,36 @@
+.header {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--default-border-color);
+
+  .rightSide {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 1rem;
+
+    .headerRightButton {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--default-button-bg);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+
+      a {
+        display: flex;
+        line-height: normal;
+      }
+
+      &,
+      a,
+      button {
+        color: var(--default-button-color);
+      }
+    }
+  }
+}

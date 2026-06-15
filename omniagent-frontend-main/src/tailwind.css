@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ReactFlow overrides for Monte app */
+.react-flow__node {
+  font-size: 12px;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.react-flow__edge path {
+  cursor: pointer;
+}
+
+.react-flow__edge.selected path,
+.react-flow__edge path:hover {
+  stroke: #ef4444 !important;
+  stroke-width: 3 !important;
+}
+
+/* Light mode ReactFlow controls */
+.react-flow__controls button {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #374151 !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.react-flow__minimap {
+  background-color: #f9fafb !important;
+}
+
+/* Dark mode ReactFlow controls */
+.dark .react-flow__controls button {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+.dark .react-flow__controls button:hover {
+  background-color: #374151 !important;
+}
+
+.dark .react-flow__minimap {
+  background-color: #111827 !important;
+}
+
+/* Optional: layer customization points */
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+}
+
+/* Markdown content spacing fixes - outside @layer for maximum priority */
+.markdown-content ul,
+.markdown-content ol {
+  margin-top: 0.25rem !important;
+  margin-bottom: 1rem !important;
+  padding: 0 !important;
+}
+
+.markdown-content li {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.5 !important;
+}
+
+.markdown-content li > p,
+.markdown-content li p,
+.markdown-content ul p,
+.markdown-content ol p {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline !important;
+}
+
+.markdown-content h1,
+.markdown-content h2 {
+  margin-top: 1rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.markdown-content h3 {
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.markdown-content > h1:first-child,
+.markdown-content > h2:first-child,
+.markdown-content > h3:first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-content ul > *,
+.markdown-content ol > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+@layer utilities {
+  @keyframes blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .animate-blink {
+    animation: blink 1.4s ease-in-out infinite;
+  }
+
+  @keyframes modalSlideIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes backdropFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-modal-in {
+    animation: modalSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-backdrop-in {
+    animation: backdropFadeIn 0.2s ease-out;
+  }
+}

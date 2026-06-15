@@ -1,0 +1,87 @@
+container:
+  resources:
+    limits:
+      cpu: 2.0
+      memory: 8Gi
+    requests:
+      cpu: 500m
+      memory: 8Gi
+  env:
+    - name: SECRET_INI_PATH
+      value: /vault/secrets/secret.ini
+    # Environment Configuration
+    - name: ENVIRONMENT
+      value: "prd"
+    # Flight Guarantee Integration Environment Variables
+    - name: FLIGHT_GUARANTEE_S3_BUCKET
+      value: "unified-server-dev"
+    - name: FLIGHT_GUARANTEE_S3_KEY
+      value: "current/flight-insurance.zip"
+  ports:
+    - name: http
+      port: 8088
+  healthCheck:
+    protocol: HTTP
+    port: 8088
+    path: /health_check
+    maxServiceStartupTimeInSecondsDividedByFive: 50
+IAMRoleARN: arn:aws:iam::799957839491:role/analytics-portal/analytics-portal/k8s-role-analytics-portal-0773ec1a
+vault:
+  enabled: true
+  role: analytics-portal--analytics-portal--analytics-portal
+  sidecarEnabled: true
+  secrets:
+    - name: secret.ini
+      template: |
+        [SECRET]
+        ENTERPRISEGPT_API_KEY={{ with secret "prd/service/analytics-portal/enterprisegpt" }}{{ .Data.api_key }}{{ end }}
+        ENTERPRISEGPT_PRIVATE_API_KEY={{ with secret "prd/service/analytics-portal/enterprisegpt" }}{{ .Data.private_api_key }}{{ end }}
+        ENTERPRISEGPT_PRIVATE_API_KEY_NON_TRACKING={{ with secret "prd/service/analytics-portal/enterprisegpt" }}{{ .Data.private_api_key_non_tracking }}{{ end }}
+        {{ if secrets "prd/service/analytics-portal/" | contains "langchain" }}
+        LANGCHAIN_API_KEY={{ with secret "prd/service/analytics-portal/langchain" }}{{ .Data.api_key }}{{ end }}
+        {{ end }}
+        JARVIS_TOKEN={{ with secret "prd/service/analytics-portal/jarvis_token" }}{{ .Data.token }}{{ end }}
+        JUMPCLOUD_PASSWORD={{ with secret "prd/service/analytics-portal/jumpcloud_credentials" }}{{ .Data.password }}{{ end }}
+        OPENAI_API_KEY={{ with secret "prd/service/analytics-portal/openai_api_key" }}{{ .Data.api_key }}{{ end }}
+        HUBBLE_TOKEN={{ with secret "prd/service/analytics-portal/hubble_token" }}{{ .Data.token }}{{ end }}
+        MIDAS_API_JWT={{ with secret "prd/service/analytics-portal/midas_api_jwt" }}{{ .Data.token }}{{ end }}
+        POSTGRES_DB_PASSWORD={{ with secret "prd/rds/781531310035/credentials/prd-analytics-portal/analytics_portal" }}{{ .Data.value }}{{ end }}
+        SLACK_BOT_TOKEN={{ with secret "prd/service/analytics-portal/slack_bot_token" }}{{ .Data.token }}{{ end }}
+        {{ if secrets "prd/service/analytics-portal/" | contains "slack_app_token" }}
+        SLACK_APP_TOKEN={{ with secret "prd/service/analytics-portal/slack_app_token" }}{{ .Data.token }}{{ end }}
+        {{ end }}
+        {{ if secrets "prd/service/analytics-portal/" | contains "slack_signing_secret" }}
+        SLACK_SIGNING_SECRET={{ with secret "prd/service/analytics-portal/slack_signing_secret" }}{{ .Data.token }}{{ end }}
+        {{ end }}
+        TOPX_SLACK_BOT_TOKEN={{ with secret "prd/service/analytics-portal/topx_slack_bot_token" }}{{ .Data.token }}{{ end }}
+        OIDC_CLIENT_SECRET={{ with secret "prd/service/analytics-portal/oidc_client_secret" }}{{ .Data.token }}{{ end }}
+        MCP_SERVER_URL={{ with secret "prd/service/analytics-portal/mcp_server_url" }}{{ .Data.url }}{{ end }}
+        MCP_MIDAS_URL={{ with secret "prd/service/analytics-portal/mcp_midas_url" }}{{ .Data.url }}{{ end }}
+        SESSION_SECRET_KEY={{ with secret "prd/service/analytics-portal/session_secret_key" }}{{ .Data.key }}{{ end }}
+        CHAT_ENCRYPTION_KEY={{ with secret "prd/service/analytics-portal/chat_encryption_key" }}{{ .Data.key }}{{ end }}
+        MCP_ENCRYPTION_KEY={{ with secret "prd/service/analytics-portal/encryption_key" }}{{ .Data.mcp_key }}{{ end }}
+        S3_BUCKET_PATH={{ with secret "prd/service/analytics-portal/s3_bucket_path" }}{{ .Data.path }}{{ end }}
+        S3_REGION={{ with secret "prd/service/analytics-portal/s3_region" }}{{ .Data.region }}{{ end }}
+        GOOGLE_OAUTH_CLIENT_ID={{ with secret "prd/service/analytics-portal/google_oauth_client_id" }}{{ .Data.client_id }}{{ end }}
+        GOOGLE_OAUTH_CLIENT_SECRET={{ with secret "prd/service/analytics-portal/google_oauth_client_secret" }}{{ .Data.client_secret }}{{ end }}
+        MCP_HUBBLE_URL={{ with secret "prd/service/analytics-portal/mcp_hubble_url" }}{{ .Data.url }}{{ end }}
+        SCRIBE_APP_TOKEN={{ with secret "prd/service/analytics-portal/scribe_app_token" }}{{ .Data.token }}{{ end }}
+        MCP_SUPERSET_URL={{ with secret "prd/service/analytics-portal/mcp_superset_url" }}{{ .Data.url }}{{ end }}
+        MCP_MEDALLION_URL={{ with secret "prd/service/analytics-portal/mcp_medallion_url" }}{{ .Data.url }}{{ end }}
+        MCP_PDW_REDSHIFT_URL={{ with secret "prd/service/analytics-portal/mcp_pdw_redshift_url" }}{{ .Data.url }}{{ end }}
+        SLACK_CLIENT_ID={{ with secret "prd/service/analytics-portal/slack_mcp_client" }}{{ .Data.client_id }}{{ end }}
+        SLACK_CLIENT_SECRET={{ with secret "prd/service/analytics-portal/slack_mcp_client" }}{{ .Data.client_secret }}{{ end }}
+        GITLAB_ACCESS_TOKEN={{ with secret "prd/service/analytics-portal/gitlab_access_token" }}{{ .Data.token }}{{ end }}
+consul:
+  enabled: false
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 3
+  metrics:
+    targetCPUUtilizationPercentage: 70
+podSecurityPolicy:
+  securityGroupIds:
+    - sg-1234567890abcdef0
+podAnnotations:
+  ad.datadoghq.com/tags: '{"tech_family": "NotFound"}'

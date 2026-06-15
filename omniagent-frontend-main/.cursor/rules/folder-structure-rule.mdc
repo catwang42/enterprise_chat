@@ -1,0 +1,81 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+
+# Folder Structure Guidelines
+
+## Core Directories
+
+### 1. Components (`src/components/`)
+
+- Reusable UI components only
+- Each component must have its own directory with:
+  - `index.tsx` - Component implementation
+  - `index.less` - (optional) Component styles
+  - `index.test.tsx` - (optional) Component tests
+- Follow atomic design principles
+- Keep components small and focused
+
+### 2. Routes (`src/routes/`)
+
+- Organize by feature/domain
+- Each route must have its own directory containing:
+  - `index.tsx` - Main route component
+  - `index.less` - (optional) Route-specific styles
+  - `components/` - Route-specific components
+  - `index.test.tsx` - (optional) Route tests
+- Route components should focus on layout and composition
+- Business logic belongs in services or hooks
+
+### 3. Services (`src/services/`)
+
+- API-related code in `services/api/`:
+  - `hooks/` - Custom React hooks for API calls
+  - `requests/` - API request functions
+  - `dto/` - Data Transfer Objects
+- External service integrations need separate directories
+- Keep service logic pure and testable
+
+### 4. Helpers and Utils
+
+- `src/helpers/` - Domain-specific helper functions
+- `src/utils/` - Generic utility functions
+- Functions must be pure and well-documented
+- Include unit tests for complex utilities
+
+### 5. Types (`src/types/`)
+
+- TypeScript type definitions
+- Organize by domain/feature
+- Keep types close to their implementation
+
+### 6. Constants (`src/constants/`)
+
+- Application-wide constants
+- Configuration values
+- Environment-specific settings
+
+### 7. Layouts (`src/layouts/`)
+
+- Page layout components
+- Common layout patterns
+- Layout-specific styles
+
+### 8. Hooks (`src/hooks/`)
+
+- Custom React hooks for shared logic
+- Each hook in its own file
+- Naming convention: `use[Name].ts`
+- Include TypeScript types
+- Single responsibility principle
+- Tests for complex hooks
+
+### 9. Context (`src/context/`)
+
+- Context providers only
+- Each context in its own file
+- Naming convention: `[Name]Context.tsx`
+- Include TypeScript types
+- Focus on specific concerns

@@ -1,0 +1,100 @@
+.sider {
+  :global {
+    .dui-menu-item,
+    .dui-menu-submenu-title {
+      transition:
+        border-color 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
+        background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
+        padding 0.15s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #d7dce4;
+  }
+
+  &__menu {
+    padding: 16px;
+  }
+
+  .logoWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    .logo {
+      &__image {
+        width: 100px;
+      }
+      &__imageNoText {
+        width: 45px;
+      }
+    }
+  }
+
+  .appVersionMenuItem {
+    cursor: unset;
+  }
+
+  .warningAppVersionMenuItem {
+    color: #824703;
+    background-color: #fff9c0;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+
+    .topContent {
+      .collapsed-collapse__wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        cursor: pointer;
+        gap: 12px;
+        padding: 0 22px;
+      }
+
+      .collapsed-icon__container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        width: 32px;
+        background: #eef9f9;
+        border-radius: 48px;
+        color: #005339;
+        font-size: 20px;
+      }
+
+      .collapsed-icon__title {
+        font-size: 14px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+
+    .bottomContent {
+      padding: 0 16px;
+
+      .appVersion {
+        transition: opacity 0.2s;
+      }
+    }
+  }
+}
+
+.sider__menu__triggered {
+  :global {
+    .ant-menu-item {
+      width: 44px;
+      padding-left: 14px;
+    }
+  }
+}

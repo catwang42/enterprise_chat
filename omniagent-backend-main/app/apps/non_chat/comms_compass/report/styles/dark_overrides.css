@@ -1,0 +1,79 @@
+/*
+ * Energon Report — Dark Mode Overrides
+ *
+ * Only colour swaps — no layout, sizing, or structural changes.
+ * Applied when the host page sets html.dark or a dark class on the container.
+ */
+
+html.dark,
+.report-content.dark {
+    --color-text:         #e2e8f0;
+    --color-text-muted:   #94a3b8;
+    --color-text-heading: #f1f5f9;
+    --color-bg:           #0f172a;
+    --color-bg-muted:     #1e293b;
+    --color-border:       #334155;
+}
+
+html.dark .report-disclaimer,
+.report-content.dark .report-disclaimer {
+    background: #44381f;
+    color: #fbbf24;
+    border-left-color: #f59e0b;
+}
+
+html.dark .section-disclaimer,
+.report-content.dark .section-disclaimer {
+    background: #1e293b;
+}
+
+html.dark .report-disclaimer.info,
+.report-content.dark .report-disclaimer.info {
+    background: #1e1b4b;
+    color: #c4b5fd;
+    border-left-color: var(--color-primary);
+}
+
+html.dark .leaderboard-table tbody td,
+.report-content.dark .leaderboard-table tbody td {
+    color: var(--color-text);
+}
+
+html.dark .leaderboard-table tbody tr.is-you,
+.report-content.dark .leaderboard-table tbody tr.is-you {
+    background: rgba(255, 243, 224, 0.1);
+}
+
+html.dark .gap-card,
+.report-content.dark .gap-card {
+    background: var(--color-bg-muted);
+}
+
+html.dark .gap-card .gap-metric-value,
+html.dark .gap-card .gap-summary,
+.report-content.dark .gap-card .gap-metric-value,
+.report-content.dark .gap-card .gap-summary {
+    color: var(--color-text);
+}
+
+html.dark .scs-card .scs-title,
+.report-content.dark .scs-card .scs-title {
+    color: var(--color-text-heading);
+}
+
+html.dark .report-table tbody td,
+html.dark .winning-combo-table tbody td,
+.report-content.dark .report-table tbody td,
+.report-content.dark .winning-combo-table tbody td {
+    color: var(--color-text);
+}
+
+html.dark .quadrant-tldr,
+.report-content.dark .quadrant-tldr {
+    background: var(--color-bg-muted);
+}
+
+html.dark .report-metric-card .metric-trend,
+.report-content.dark .report-metric-card .metric-trend {
+    color: var(--color-text);
+}

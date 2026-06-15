@@ -1,0 +1,8 @@
+{
+  "uri": "https://omniagent.example.com",
+  "appId": "OmniAgent-WEB",
+  "google": {
+    "clientId": ""
+  },
+  "sentryDsn": ""
+}

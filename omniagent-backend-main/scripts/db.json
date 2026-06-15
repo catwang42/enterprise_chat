@@ -1,0 +1,11 @@
+{
+  "BeforeTest": [
+    {
+      "TYPE": "migrate_postgres",
+      "DBName": "analytics_portal",
+      "TestUser": "",
+      "TestPassword": "",
+      "MigrateSQLDir": "$CODE_DIR/databases/postgresql"
+    }
+  ]
+}

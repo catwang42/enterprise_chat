@@ -1,0 +1,181 @@
+[tool.poetry]
+name = "app"
+version = "0.0.1"
+description = "A portal for analytics"
+authors = ["dev.user <dev@example.com>"]
+readme = "README.md"
+package-mode = false
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+fastapi = { extras = ["all"], version = "*" }
+python = "^3.11"
+gunicorn = "*"
+pydantic = { extras = ["dotenv"], version = "*" }
+python-dotenv = "*"
+python-json-logger = "*"
+typer = "*"
+pydantic-settings = "*"
+langchain = "^0.3.25"
+langserve = "^0.3.1"
+langsmith = "^0.1.131"
+langchain_openai = "^0.3.18"
+langchain-community = "^0.3.24"
+langchainhub = "^0.1.20"
+langchain-mcp-adapters = "^0.1.4"
+langgraph = "^0.5.4"
+sse-starlette = "^2.0.0"
+slack-bolt = "*"
+httpx-sse = "^0.4.0"
+httpx="^0.28.1"
+authlib = "^1.3.0"
+datadog = "^0.49.1"
+pytz = "^2024.1"
+pandas = "^2.2.2"
+plotly = "^5.17.0"
+redis = "^6.4.0"
+langchain-anthropic = "^0.3.12"
+langgraph-checkpoint-postgres = "^2.0.21"
+litellm = "^1.43.19"
+llm-evaluation = {version = ">=0.2.0", source = "llm_kit"}
+llm-kit = {version = ">=0.5.0,<0.6", source = "llm_kit"}
+evalshub = {version = "^0.9.2", source = "llm_kit"}
+httpx-retries = "^0.4.5"
+opentelemetry-api = "^1.38.0"
+opentelemetry-sdk = "^1.38.0"
+ddtrace = "^2.14.4"
+toml = "^0.10.2"
+tiktoken = "^0.8.0"
+
+matplotlib = "^3.10.1"
+numpy = "^2.2.5"
+scipy = "^1.14.0"
+networkx = "^3.3"
+gspread = "^6.1.0"
+sqlalchemy = "~2.0.28"
+hvac = "^2.3.0"
+aiofiles = "^24.1.0"
+pyyaml = "^6.0.2"
+boto3 = "^1.38.35"
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+pypdf2 = "^3.0.1"                 # kept during transition; remove after Phase 1 verified
+pymupdf = ">=1.24.0"              # PDF text extraction and page rendering (replaces PyPDF2)
+pytesseract = ">=0.3.13"          # OCR for scanned PDF pages
+pillow = ">=11.0.0"               # image handling required by pytesseract
+pgvector = "^0.3.0"              # upgraded from 0.2.5 to support HNSW client-side
+google-auth = "^2.40.3"
+google-auth-oauthlib = "^1.2.2"
+google-auth-httplib2 = "^0.2.0"
+google-api-python-client = "^2.176.0"
+google-genai = "^0.3.0"
+openpyxl = "^3.1.2"
+python-docx = "^1.1.0"
+python-pptx = "^0.6.23"
+xlrd = "^2.0.1"
+weasyprint = "^62.3"
+pydyf = "0.10.0"
+markdown = "^3.7"
+
+bytecode = "^0.17.0"
+
+# QualiSight clustering (UMAP + HDBSCAN)
+umap-learn = "^0.5.11"
+hdbscan = "^0.8.41"
+scikit-learn = "^1.8.0"
+psycopg-binary = "3.3.3"
+python-gitlab = "^8.2.0"
+
+[tool.poetry.group.dev.dependencies]
+mypy = "*"
+pre-commit = "*"
+pytest = "*"
+pytest-cov = "*"
+ruff = "*"
+uvicorn = "*"
+flake8 = "^7.1.1"
+flake8-async = "^24.9.5"
+pytest-asyncio = "^1.2.0"
+[tool.isort]
+# compatible with psf/black
+# https://pycqa.github.io/isort/docs/configuration/black_compatibility/
+# https://github.com/psf/black/blob/master/docs/compatible_configs.md
+profile = "black"
+float_to_top = true
+src_paths = [".", "app", "tests"]
+
+[tool.pytest.ini_options]
+addopts = ["-ra", "-v", "--strict-markers", "--import-mode=importlib", "--cov"]
+minversion = "6.0"
+markers = [
+    "asyncio: mark test as an asyncio test"
+]
+
+[tool.ruff]
+fix = true
+src = [".", "app", "tests"]
+extend-include = ["*.ipynb"]
+lint.select = ["ALL"]
+lint.ignore = [
+    "D",      # pydocstyle
+    "E501",   # line-too-long
+    "COM812", # missing-trailing-comma # conflicts with ruff formatter
+    "ISC001", # single-line-implicit-string-concatenation # conflicts with ruff formatter
+    "TCH002", # Move third-party import `xxx` into a type-checking block
+    "E902",   # future-import boilerplate
+    "FA",     # Ignored all FAxxx erros. Missing `from __future__ import annotations`. No longer needed in Python 3.10
+    "UP007",  # Use X | Y for type annotations
+    "ANN101", # Missing type annotation for `self` in method
+]
+exclude = [
+    "**.bzr",
+    "**.direnv",
+    "**.eggs",
+    "**.git",
+    "**.git-rewrite",
+    "**.hg",
+    "**.ipynb_checkpoints",
+    "**.mypy_cache",
+    "**.nox",
+    "**.pants.d",
+    "**.pyenv",
+    "**.pytest_cache",
+    "**.pytype",
+    "**.ruff_cache",
+    "**.svn",
+    "**.tox",
+    "**.venv",
+    "**.vscode",
+    "**__pypackages__",
+    "**_build",
+    "**buck-out",
+    "**build",
+    "**dist",
+    "**node_modules",
+    "**site-packages",
+    "**venv",
+
+    "**tests/*",
+    "**/test.py",
+    "**/vault.py", # temp remove check due to commented code
+    "**/vault_service.py", # temp remove check due to commented code
+    "**/agent_utils.py" # temp remove check due to commented code
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[[tool.poetry.source]]
+name = "llm_kit"
+url = "https://gitlab.example.net/api/v4/projects/26831/packages/pypi/simple"
+priority = "supplemental"
+
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = [
+    "S101", # Use of assert detected. The enclosed code will be skipped during linting.
+    "INP001", # Ignored all INPxxx erros. Missing `__init__.py` file
+    "ANN201" # Missing type annotation for `self` in method
+]

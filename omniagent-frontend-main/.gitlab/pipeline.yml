@@ -1,0 +1,6 @@
+include: /.gitlab/ci/templates/Web-app-child-pipeline.gitlab-ci.yml
+
+variables:
+  COMPONENT: 'omniagent-web'
+  SLACK_RELEASE_CHANNELS: ''
+  NODE_VERSION: '18' # please refer our supported node in https://gitlab.example.net/engineering/web-kit/-/blob/master/docs/16_how_to_upgrade_webkit_ci_node_version.md

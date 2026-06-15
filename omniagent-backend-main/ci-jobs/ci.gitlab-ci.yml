@@ -1,0 +1,65 @@
+variables:
+  PIPELINE_TYPE: "ci"
+
+.build-service-image:
+  stage: build
+  variables:
+    CACHE_TTL: "168h0m0s" # 7 days
+    KUBERNETES_MEMORY_REQUEST: 10Gi
+    KUBERNETES_MEMORY_LIMIT: 10Gi
+  before_script:
+    - printenv
+
+docker-image-build:staging:
+  extends: .build-service-image
+  image:
+    name: 901250064728.dkr.ecr.ap-southeast-1.amazonaws.com/kaniko-executor:v1.9.2-debug
+    entrypoint: [""]
+  rules:
+    - if: $PIPELINE_TYPE != "ci"
+      when: never
+    - if: $GITLAB_USER_ID == "6404" # Skip this CI Job when trigger service deployment via Conveyor
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  script:
+    - echo "{\"credsStore\":\"ecr-login\",\"credHelpers\":{\"$STG_DOCKER_REGISTRY_URL\":\"ecr-login\"},\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+    - cat /kaniko/.docker/config.json
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+      --destination "${STG_DOCKER_IMAGE_URL}"
+      --build-arg BUILD_ENV=build:staging
+      --cache=true
+      --cache-repo "${STG_DOCKER_REPOSITORY_URL}"
+      --cache-ttl "${CACHE_TTL}"
+  tags:
+    - mngd-k8s-stg
+
+docker-image-build:production:
+  extends: .build-service-image
+  image:
+    name: 129026697997.dkr.ecr.ap-southeast-1.amazonaws.com/kaniko-executor:v1.9.2-debug
+    entrypoint: [""]
+  rules:
+    - if: $PIPELINE_TYPE != "ci"
+      when: never
+    - if: $GITLAB_USER_ID == "6404" # Skip this CI Job when trigger service deployment via Conveyor
+      when: never
+    - if: $DOCKER_IMAGE_BUILD__ENABLE_PRODUCTION != "true"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  script:
+    - echo "{\"credsStore\":\"ecr-login\",\"credHelpers\":{\"$PRD_DOCKER_REGISTRY_URL\":\"ecr-login\"},\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+    - cat /kaniko/.docker/config.json
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+      --destination "${PRD_DOCKER_IMAGE_URL}"
+      --build-arg BUILD_ENV=build:prod
+      --cache=true
+      --cache-repo "${PRD_DOCKER_REPOSITORY_URL}"
+      --cache-ttl "${CACHE_TTL}"
+  tags:
+    - mngd-k8s-prd

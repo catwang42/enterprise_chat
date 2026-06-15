@@ -1,0 +1,14 @@
+_commit: 534a743
+_src_path: https://gitlab.example.net/aip/ai-framework/llm-kit.git
+app_description: A portal for analytics
+app_name: analytics-portal
+author_name: dev.user
+exclude_updates:
+- .gitignore
+- README.md
+- tests/**
+- pyproject.toml
+- poetry.lock
+- app/agents/simple_*
+generated_date: '2025-04-28'
+template_version: 0.1.10
